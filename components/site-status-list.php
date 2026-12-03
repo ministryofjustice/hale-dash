@@ -206,7 +206,7 @@ foreach ($sites as $site) {
 					$warning .= theme_warning($theme);
 					$warning .= deprecated_warning($deprecated);
 				}
-				if ($marc_logged_in) echo '<div class="birthday-logo" style="background-image:url(' . esc_url(get_theme_file_uri('/assets/images/marc.png')) . ');"></div>';
+				if ($marc_logged_in) echo '<div class="birthday-logo" style="background-image:url(' . esc_url(get_theme_file_uri('/dist/images/marc.png')) . ');"></div>';
 			?>
 		</div>
 		<?php if ($site_id != $dashboard_ID): ?>

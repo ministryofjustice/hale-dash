@@ -1,0 +1,19 @@
+# Files shipped in the release and preview zips.
+# rsync filter rules: checked top to bottom, first match wins.
+# "***" means the folder and everything in it; "- *" drops anything not listed.
++ /style.css
++ /screenshot.png
++ /composer.json
++ /README.md
+# Root templates (functions.php, front-page.php, page-savings.php), but not
+# dotfile configs like .php-cs-fixer.dist.php.
+- /.*
++ /*.php
++ /inc/***
++ /components/***
++ /partials/***
+# Compiled CSS, JS, fonts and images. assets/ is build input; source maps
+# aren't needed on sites.
+- /dist/**.map
++ /dist/***
+- *
