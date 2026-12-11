@@ -74,9 +74,8 @@ if (!empty($active_user_ids)) {
 		} else {
 			continue;
 		}
-		if (!array_key_exists($bid,$site_active_users)) $site_active_users[$bid] = "";
 		$site_active_counts[$bid] = ($site_active_counts[$bid] ?? 0) + 1;
-		$site_active_users[$bid] .= $row->user_id . "; ";
+		$site_active_users[$bid][] = (int) $row->user_id;
 	}
 }
 
@@ -127,13 +126,10 @@ foreach ($sites as $site) {
 	if ($lang != $main_lang) $site_lang_attribute = "lang='" . esc_attr($lang) . "'";
 	if ($lang == "") $site_lang_attribute = "lang='en-US'";
 
-	if (str_contains($site_active_users[$site_id],$current_user_id.";")) {
-		$current_user_logged_in = true;
-	}
+	$active_here = $site_active_users[$site_id] ?? [];
+	$current_user_logged_in = in_array((int) $current_user_id, $active_here, true);
 	if (!in_array($current_user_id,$marc_user_ids) && in_array($current_user_id,$dev_user_ids)) {
-		foreach ($marc_user_ids as $marc_user_id) {
-			if (str_contains($site_active_users[$site_id],$marc_user_id.";")) $marc_logged_in = true;
-		}
+		$marc_logged_in = (bool) array_intersect($marc_user_ids, $active_here);
 	}
 
 	// Resolve the production URL / domain shown under the site title.
@@ -234,7 +230,7 @@ foreach ($sites as $site) {
 				$online_class = "";
 				if ($current_user_logged_in) $online_class .= "logged-in ";
 				if ($marc_logged_in) $online_class .= "marc-logged-in ";
-				if ($site_logged_in > 0) echo "<span class='website__online-count $online_class' data-users='{$site_active_users[$site_id]}'>" . intval($site_logged_in) . " online</span>";
+				if ($site_logged_in > 0) echo "<span class='website__online-count $online_class' data-users='" . esc_attr(implode('; ', $active_here)) . "'>" . intval($site_logged_in) . " online</span>";
 			?>
 		</div>
 		<div class="website__footer govuk-body-s">
